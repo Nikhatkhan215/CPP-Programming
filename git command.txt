@@ -1,0 +1,131 @@
+Naya folder create karna
+cd D:\c++
+mkdir Folder_Name
+cd Folder_Name
+
+New C++ file create
+code vector_basics.cpp
+write program
+
+C++ program compile karna
+g++ vector_basics.cpp -o vector_basics.exe
+.\vector_basics.exe
+
+
+
+GitHub par program upload karna
+Important: Git commands hamesha main project folder D:\c++ se run karna.
+
+cd ..
+pwd D:\c++
+git status
+git add .
+git commit -m "Added vector programs"
+git push
+
+
+
+
+//////////////////////////////////////////////////////////////////////
+
+1. Folder open karo
+   
+   cd D:\c++\vector
+2. New file create karo
+   
+   code vector_new.cpp
+3. Code likho aur save karo
+   
+   Ctrl + S
+4. Compile karo
+   
+   g++ vector_new.cpp -o vector_new.exe
+5. Execute karo
+   
+   .\vector_new.exe
+6. Main folder mein wapas jao
+   
+   cd ..
+7. Git add karo
+   
+   git add .
+8. Commit karo
+   
+   git commit -m "Added new program"
+9. GitHub par push karo
+   
+   git push
+   
+////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+git add .
+git commit -m "Added new program"
+git push
+
+
+/////////////////////////
+
+mkdir vector -Force
+
+Step 3: Vector folder ke andar programming karo
+VS Code Explorer mein:
+1. vector folder par right-click karo.
+2. New File select karo.
+3. File name rakho vector_basics.cpp.
+4. Apna C++ code likho.
+
+
+PS D:\c++\vector> code vector_basics.cpp
+PS D:\c++\vector> g++ vector_basics.cpp -o vector_basics.exe
+PS D:\c++\vector> .\vector_basics.exe
+
+Step 4: GitHub par upload karo
+Jab naye vector programs likh lo, PowerShell mein:
+git add .
+git commit -m "Added vector programs"
+git push
+
+
+Ab tumhare naye vector programs bhi GitHub par upload ho jayenge.
