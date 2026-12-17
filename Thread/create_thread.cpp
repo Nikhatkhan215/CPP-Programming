@@ -20,4 +20,5 @@ int main()
     
     return 0;
 }
+//C++17 with explicit threading support
 // g++ -std=c++17 -pthread create_thread.cpp -o a.exe

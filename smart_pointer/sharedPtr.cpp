@@ -48,6 +48,11 @@ class sharedptr
         return *this;
     }
 
+    ~sharedptr()
+    {
+        release();
+    }
+    
     void release()
     {
         if(refcount != nullptr)

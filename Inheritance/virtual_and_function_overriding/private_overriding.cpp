@@ -42,6 +42,8 @@ int main()
     derived dobj;
     //dobj.show();
 
+    //getchar();
+
     return 0;
 
 }

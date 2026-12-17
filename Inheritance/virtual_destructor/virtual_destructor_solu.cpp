@@ -33,7 +33,7 @@ int main()
 {
     cout<<endl<<endl;
     cout<<"we delete a derived-class object through a base-class pointer"<<endl; 
-    cout<<"both the derived and base class destructors are called correctly. so we make base class destructor virtual"<<endl;
+    cout<<"both the derived and base class destructors are called correctly. so we make base class destructor virtualg++"<<endl;
     cout<<endl<<endl;
 
     base *ptr = new derived();
