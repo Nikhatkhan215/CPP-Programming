@@ -1,0 +1,82 @@
+class Demo {
+    int* ptr;
+
+public:
+    Demo(int size) {
+        ptr = new int[size];
+    }
+
+    // Move constructor
+    Demo(Demo&& obj) {
+        ptr = obj.ptr;
+        obj.ptr = nullptr;
+    }
+};
+
+
+Maan lo:
+Demo obj1(5);
+Demo obj2 = std::move(obj1);
+
+
+Yahan kya hoga?
+- obj1 ke paas memory ka address hai.
+- obj2 usi address ko le lega.
+- obj1.ptr = nullptr ho jayega.
+Matlab memory copy nahi hui, sirf ownership transfer hui.
+
+Move operation fast hota hai because hum poora data copy nahi karte.
+2. Ab main question: noexcept kyu likhte hain?
+Maan lo tumhare paas ek vector hai:
+vector<Demo> v;
+
+v.push_back(Demo(5));
+v.push_back(Demo(10));
+v.push_back(Demo(15));
+
+
+Vector memory ko internally manage karta hai.
+
+Suppose vector ki capacity 2 hai aur tum third element insert kar rahe ho.
+
+Ab vector ko kya karna padega?
+1. Nayi badi memory allocate karni padegi.
+2. Purane elements ko naye memory block mein transfer karna padega.
+3. Purani memory release karni padegi.
+Yahan ek important problem aati hai.
+
+Agar move constructor ke beech mein exception aa gaya toh?
+
+Vector ke elements aadhe transfer ho sakte hain aur purani memory ki state bhi affect ho sakti hai.
+
+Isliye vector ko pata hona chahiye ki move constructor exception throw karega ya nahi.
+3. noexcept vector ko kya batata hai?
+Agar tum likhte ho:
+Demo(Demo&& obj) noexcept
+{
+    ptr = obj.ptr;
+    obj.ptr = nullptr;
+}
+
+
+Tum compiler aur standard library ko promise kar rahe ho:
+
+"Mera move constructor exception throw nahi karega."
+
+Ab vector ko pata hai ki move operation exception throw nahi karega, isliye woh reallocation ke waqt move constructor use kar sakta hai.
+
+Agar move constructor noexcept nahi hai, toh vector copying prefer kar sakta hai, provided copy constructor available ho.
+
+Case 1: Move constructor with noexcept
+Demo(Demo&& obj) noexcept;
+
+
+Safe to move
+Vector generally move constructor use kar sakta hai.
+
+Case 2: Move constructor without noexcept
+Demo(Demo&& obj);
+
+
+May throw
+Vector copy constructor prefer kar sakta hai, agar available ho.
