@@ -1,84 +1,63 @@
-
-#include <iostream>
-#include <utility>
-#include <string>
-
+#include<iostream>
 using namespace std;
 
-class mystr
+class test
 {
-    string name;
+    public:
 
-public:
-
-    mystr(string name) : name(name) {}
-
-    mystr(const mystr& obj)
+    test()
     {
-        cout << "In copy constructor" << endl;
-        name = obj.name;
+        cout<<"In Default costructor"<<endl;
     }
 
-    mystr& operator=(const mystr& obj)
+    test(const test& obj)
     {
-        cout << "In copy assignment operator" << endl;
-
-        if (this != &obj)
-            name = obj.name;
-
-        return *this;
+        cout<<"In Copy Constructor"<<endl;
     }
 
-    mystr(mystr&& obj) noexcept
+    test(test&& obj)
     {
-        cout << "In move constructor" << endl;
-        name = std::move(obj.name);
+        cout<<"In move Constructor"<<endl;
     }
 
-    mystr& operator=(mystr&& obj) noexcept
+    ~test()
     {
-        cout << "In move assignment operator" << endl;
-
-        if (this != &obj)
-        {
-            name = std::move(obj.name);
-        }
-
-        return *this;
-    }
-
-    friend ostream& operator<<(ostream& os, const mystr& obj)
-    {
-        os << obj.name;
-        return os;
+        cout<<"In destructor"<<endl;
     }
 };
-
-// Function to print
-void printstring(const mystr& str)
-{
-    cout << str << endl;
-}
-
-// Perfect forwarding function
+ 
 template<typename T>
-void fun(T&& str)
+void normal_wrapper(T&& obj)
 {
-    printstring(std::forward<T>(str));
+    test obj1 = obj;                //call copy constructor
 }
+
+template<typename T>
+void std_forward_wrapper(T&& obj)
+{
+    test obj1 = std::forward<T>(obj);   //call move constructor for rvalue
+}
+
 
 int main()
 {
-    mystr obj("Nikhat");
-
-    cout << "Passing lvalue:" << endl;
-    fun(obj);
+    test obj;
+    
+    cout << "\nPassing lvalue:" << endl;
+    normal_wrapper(obj);
 
     cout << "\nPassing rvalue:" << endl;
-    fun(std::move(obj));
+    normal_wrapper(test());
 
-    cout << "\nPassing temporary object:" << endl;
-    fun(mystr("Khan"));
+    cout<<"------------std::forward-----------------"<<endl;
 
-    return 0;
+    test obj1;
+    cout << "\nPassing lvalue:" << endl;
+    std_forward_wrapper(obj1);
+
+    cout << "\nPassing rvalue:" << endl;
+    std_forward_wrapper(test());
+
+    return 0; 
+
 }
